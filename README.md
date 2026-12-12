@@ -11,7 +11,7 @@
   <img alt="Powered by GPT-6.3 Astra" src="https://img.shields.io/badge/powered%20by-GPT--6.3%20Astra-a78bfa?style=flat-square">
 </p>
 
-<p><a href="#try-it-in-10-seconds">Try it</a> · <a href="#how-it-works">How it works</a> · <a href="#sample-output">Sample output</a> · <a href="#use-it-with-your-coding-agent">Agent skill</a> · <a href="#cli-reference">CLI reference</a></p>
+<p><a href="#try-it-in-10-seconds">Try it</a> · <a href="#think-in-evals">Think in evals</a> · <a href="#how-it-works">How it works</a> · <a href="#sample-output">Sample output</a> · <a href="#use-it-with-your-coding-agent">Agent skill</a> · <a href="#cli-reference">CLI reference</a></p>
 
 </div>
 
@@ -32,6 +32,16 @@ export OPENAI_API_KEY=sk-...
 npx github:akashp1712/astra-voice-eval call.wav --transcript call.txt
 ~~~
 
+## Think in evals
+
+![How to think in evals: level 1 vibes, level 2 text-only evals, level 3 multimodal dimension evals from raw artifact to dimensions, thresholds, timestamped evidence and a CI gate](assets/eval-mental-model.png)
+
+Checking one run by hand tells you it worked once. Grading the transcript misses dead air, talk-overs and a robotic delivery, because none of that is in the text. A useful eval has four parts: a named dimension, the real artifact, a threshold, and a gate that fails the build.
+
+![The 6 voice eval dimensions: turn_taking, latency_and_dead_air, prosody_and_tone, audio_clarity, task_resolution and ai_slop, each with what fails and whether a transcript can see it](assets/eval-dimensions.png)
+
+Each report scores six named dimensions, including `ai_slop`, which catches output that is technically correct but reads as generic AI. Scores run 0–100: pass at 80 and above, warn at 50–79, fail below 50. Every score comes with a timestamped line of evidence, so you can check the model's claim against the recording yourself.
+
 ## How it works
 
 ![Architecture: call recording to inline input_audio or Files API, to gpt-6.3-astra, to a strict schema check, to a Markdown report, JSON, or a CI exit code](assets/architecture.png)
@@ -48,7 +58,7 @@ This is the real `--demo` output, abridged. The call was a dental booking agent.
 >
 > > The agent books the right slot, but it talks over the caller twice and goes silent for 4 seconds while checking availability. The transcript reads like a perfect call.
 >
-> ## Dimension scorecard (62/100 average)
+> ## Dimension scorecard (61/100 average)
 >
 > | Dimension | Score | Status | Transcript-visible? | Evidence |
 > |---|--:|---|---|---|
@@ -57,6 +67,7 @@ This is the real `--demo` output, abridged. The call was a dental booking agent.
 > | Prosody & tone | 62 | 🟡 warn | **no** | 00:24 sing-song reply to a caller in pain; 01:40 rushed readback |
 > | Audio clarity | 78 | 🟡 warn | **no** | 00:55 a car horn triggers a false barge-in |
 > | Task resolution | 86 | 🟢 pass | yes | 01:40 booked Thursday 3:30 with Dr. Mehta and confirmed it |
+> | Human naturalness (anti-slop) | 56 | 🟡 warn | **no** | 00:03 'Certainly! I'd be delighted to assist you today!' in a flat sing-song; three stacked apologies at 00:44 |
 >
 > **6 of 7 issues would be invisible to a transcript-only eval.**
 >
@@ -74,7 +85,7 @@ _Demo output from a bundled sample report. No API call was made._
 
 > The agent books the right slot, but it talks over the caller twice and goes silent for 4 seconds while checking availability. The transcript reads like a perfect call.
 
-## Dimension scorecard (62/100 average)
+## Dimension scorecard (61/100 average)
 
 | Dimension | Score | Status | Transcript-visible? | Evidence |
 |---|--:|---|---|---|
@@ -83,6 +94,7 @@ _Demo output from a bundled sample report. No API call was made._
 | Prosody & tone | 62 | 🟡 warn | **no** | 00:24 sing-song reply to a caller in pain; 01:40 rushed readback |
 | Audio clarity | 78 | 🟡 warn | **no** | 00:55 a car horn triggers a false barge-in |
 | Task resolution | 86 | 🟢 pass | yes | 01:40 booked Thursday 3:30 with Dr. Mehta and confirmed it |
+| Human naturalness (anti-slop) | 56 | 🟡 warn | **no** | 00:03 'Certainly! I'd be delighted to assist you today!' in a flat sing-song; three stacked apologies at 00:44 |
 
 **6 of 7 issues would be invisible to a transcript-only eval.**
 
@@ -126,7 +138,7 @@ _Demo output from a bundled sample report. No API call was made._
 
 ## Eval dimensions
 
-Every voice report scores the same five dimensions. Each is scored 0–100 (pass ≥ 80, warn 50–79, fail < 50) with one line of evidence, so you can compare runs and gate releases on any of them.
+Every voice report scores the same six dimensions. Each is scored 0–100 (pass ≥ 80, warn 50–79, fail < 50) with one line of evidence, so you can compare runs and gate releases on any of them.
 
 | Dimension | What it checks |
 |---|---|
@@ -135,6 +147,7 @@ Every voice report scores the same five dimensions. Each is scored 0–100 (pass
 | `prosody_and_tone` | Emotional fit, warmth vs robotic cadence, empathy |
 | `audio_clarity` | Background noise, clipping, echo, garbled words |
 | `task_resolution` | Whether the caller's goal was resolved or cleanly advanced |
+| `ai_slop` | Human naturalness (anti-slop): sounds like a sharp human rep, not an AI script ("Certainly! I'd be delighted to assist!", stacked apologies, lists read aloud). Delivery and cadence count, not just words |
 
 ~~~bash
 astra-voice-eval call.wav --min-dimension turn_taking=70,latency_and_dead_air=70   # exit code 2 if either is lower

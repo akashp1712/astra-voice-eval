@@ -35,6 +35,7 @@ Do not use it for text-only chat logs. Read those directly.
 
 ## Notes
 
+- Every report scores 6 dimensions 0-100 (pass >= 80, warn 50-79, fail < 50): turn_taking, latency_and_dead_air, prosody_and_tone, audio_clarity, task_resolution, ai_slop (human naturalness: scripted AI tells like 'Certainly! I'd be delighted to assist!'). Gate one with --min-dimension id=n (exit 2 when below).
 - The recording is sent to OpenAI. Files over 20 MB are uploaded and deleted after the run unless `--keep-file`.
 - `--demo` shows sample output without an API key.
 - For calls longer than about 15 minutes, split the recording into clips first.

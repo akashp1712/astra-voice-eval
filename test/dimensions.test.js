@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  STATUSES, UI_DIMENSIONS, VOICE_DIMENSIONS, dimensionFailures, dimensionItemSchema, normalizeDimensions,
+  STATUSES, UI_DIMENSIONS, VOICE_DIMENSIONS, dimensionFailures, dimensionItemSchema, dimensionsInstruction, normalizeDimensions,
   overallScore, parseMinDimensions, renderScorecard, statusForScore,
 } from '../src/dimensions.js';
 import { validate } from '../src/validate.js';
@@ -9,9 +9,9 @@ import { assertStrictSchema } from './helpers.js';
 
 const dims = (catalog, score = 90) => catalog.map((d) => ({ id: d.id, label: 'x', score, status: statusForScore(score), evidence: 'ok' }));
 
-test('catalogs have the 5 agreed dimensions each', () => {
-  assert.deepEqual(VOICE_DIMENSIONS.map((d) => d.id), ['turn_taking', 'latency_and_dead_air', 'prosody_and_tone', 'audio_clarity', 'task_resolution']);
-  assert.deepEqual(UI_DIMENSIONS.map((d) => d.id), ['visual_stability', 'interaction_responsiveness', 'state_consistency', 'error_handling', 'flow_completion']);
+test('catalogs have the 6 agreed dimensions each, including ai_slop', () => {
+  assert.deepEqual(VOICE_DIMENSIONS.map((d) => d.id), ['turn_taking', 'latency_and_dead_air', 'prosody_and_tone', 'audio_clarity', 'task_resolution', 'ai_slop']);
+  assert.deepEqual(UI_DIMENSIONS.map((d) => d.id), ['visual_stability', 'interaction_responsiveness', 'state_consistency', 'error_handling', 'flow_completion', 'ai_slop']);
   assert.deepEqual(STATUSES, ['pass', 'warn', 'fail']);
 });
 
@@ -60,8 +60,15 @@ test('scorecard renders one row per dimension with badges and extra columns', ()
   const md = renderScorecard(d, [['Transcript-visible?', () => 'no']]);
   const lines = md.split('\n');
   assert.equal(lines[0], '| Dimension | Score | Status | Transcript-visible? | Evidence |');
-  assert.equal(lines.length, 7);
+  assert.equal(lines.length, 8);
   assert.equal(lines[2], '| Turn-taking | 95 | 🟢 pass | no | a \\| b |');
   assert.match(lines[3], /\| 🔴 fail \|/);
-  assert.equal(overallScore(d), Math.round((95 + 40 * 4) / 5));
+  assert.equal(overallScore(d), Math.round((95 + 40 * 5) / 6));
+});
+
+test('ai_slop is defined per modality and reaches the prompt', () => {
+  assert.equal(VOICE_DIMENSIONS.at(-1).label, 'Human naturalness (anti-slop)');
+  assert.equal(UI_DIMENSIONS.at(-1).label, 'Design craft (anti-slop)');
+  assert.match(dimensionsInstruction(VOICE_DIMENSIONS), /ai_slop \(how much it sounds like a sharp, natural human rep/);
+  assert.match(dimensionsInstruction(UI_DIMENSIONS), /ai_slop \(intentional, clean product craft vs generic AI-generated UI/);
 });

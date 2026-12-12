@@ -7,6 +7,7 @@ export const VOICE_DIMENSIONS = [
   { id: 'prosody_and_tone', label: 'Prosody & tone', checks: 'emotional fit, warmth vs robotic cadence, empathy when the caller is frustrated' },
   { id: 'audio_clarity', label: 'Audio clarity', checks: 'background noise, clipping, echo, mispronunciation or garbling' },
   { id: 'task_resolution', label: 'Task resolution', checks: "whether the agent resolved or cleanly advanced the caller's goal" },
+  { id: 'ai_slop', label: 'Human naturalness (anti-slop)', checks: "how much it sounds like a sharp, natural human rep vs robotic AI-script tells: 'Certainly! I would be delighted to assist you today!', over-apologizing, stiff filler, reading lists aloud; delivery and cadence count, not just words" },
 ];
 
 export const UI_DIMENSIONS = [
@@ -15,6 +16,7 @@ export const UI_DIMENSIONS = [
   { id: 'state_consistency', label: 'State consistency', checks: 'whether totals, badges, forms and UI state updated correctly after each action' },
   { id: 'error_handling', label: 'Error handling', checks: 'clear vs confusing or silent error states, and recovery paths' },
   { id: 'flow_completion', label: 'Flow completion', checks: 'whether the user flow completed cleanly without friction' },
+  { id: 'ai_slop', label: 'Design craft (anti-slop)', checks: 'intentional, clean product craft vs generic AI-generated UI tells: cookie-cutter gradients, gratuitous sparkle icons, awkward filler copy, misaligned spacing, unpolished default components' },
 ];
 
 export const STATUSES = ['pass', 'warn', 'fail'];
