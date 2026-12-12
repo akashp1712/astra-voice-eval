@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+*.log
+.DS_Store
+coverage/
+# your recordings and generated reports
+*.wav
+*.mp3
+*.m4a
+*.mp4
+*.mov
+*.webm

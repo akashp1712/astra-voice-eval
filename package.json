@@ -1,0 +1,43 @@
+{
+  "name": "astra-voice-eval",
+  "version": "0.1.0",
+  "description": "Audio-native eval for voice-agent calls: gpt-6.3-astra listens to the recording and finds the talk-overs, dead air and tone problems transcripts miss.",
+  "type": "module",
+  "bin": {
+    "astra-voice-eval": "bin/astra-voice-eval.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "fixtures",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "demo": "node bin/astra-voice-eval.js --demo"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "openai",
+    "gpt-6.3-astra",
+    "ai-agents",
+    "voice-ai",
+    "voice-agents",
+    "evals",
+    "livekit",
+    "cli"
+  ],
+  "author": "Akash Panchal (https://akashpanchal.com)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/akashp1712/astra-voice-eval.git"
+  },
+  "homepage": "https://github.com/akashp1712/astra-voice-eval#readme",
+  "bugs": {
+    "url": "https://github.com/akashp1712/astra-voice-eval/issues"
+  }
+}

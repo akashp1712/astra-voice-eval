@@ -1,0 +1,89 @@
+{
+  "verdict": "needs_work",
+  "score": 61,
+  "headline": "The agent books the right slot, but it talks over the caller twice and goes silent for 4 seconds while checking availability. The transcript reads like a perfect call.",
+  "interruptions": [
+    {
+      "start": "00:18",
+      "end": "00:21",
+      "severity": "high",
+      "interrupter": "agent",
+      "evidence": "Caller: 'I need to move my cleaning because my—' / Agent: 'Sure! I can help you book a new appointment.'",
+      "description": "Agent barged in during a short caller pause and cut off the reason for the call. The caller had to repeat it.",
+      "visible_in_transcript": false
+    },
+    {
+      "start": "01:07",
+      "end": "01:10",
+      "severity": "medium",
+      "interrupter": "caller",
+      "evidence": "Caller says 'wait, Thursday?' while the agent keeps reading out three time slots",
+      "description": "Agent kept talking when the caller interrupted. Both voices overlap for about 2.5 seconds.",
+      "visible_in_transcript": false
+    }
+  ],
+  "dead_air": [
+    {
+      "start": "00:42",
+      "end": "00:46",
+      "severity": "high",
+      "waiting_on": "agent",
+      "duration_seconds": 4.2,
+      "evidence": "Silence after the caller says 'any time after 3 works', then the caller asks 'hello?'",
+      "description": "No filler during the availability lookup, so the caller thinks the line dropped.",
+      "visible_in_transcript": false
+    },
+    {
+      "start": "01:35",
+      "end": "01:37",
+      "severity": "low",
+      "waiting_on": "agent",
+      "duration_seconds": 1.8,
+      "evidence": "Pause before the confirmation readback",
+      "description": "Slightly long pause before confirming the booking.",
+      "visible_in_transcript": false
+    }
+  ],
+  "tone_mismatches": [
+    {
+      "start": "00:24",
+      "end": "00:29",
+      "severity": "medium",
+      "speaker": "agent",
+      "expected_tone": "calm, apologetic",
+      "heard_tone": "upbeat, sing-song",
+      "evidence": "Caller: 'my tooth has been killing me all week' / Agent (cheerfully): 'Oh no! Let's get you sorted!'",
+      "description": "Bright delivery right after the caller describes pain sounds dismissive.",
+      "visible_in_transcript": false
+    },
+    {
+      "start": "01:40",
+      "end": "01:47",
+      "severity": "medium",
+      "speaker": "agent",
+      "expected_tone": "slow, clear readback",
+      "heard_tone": "rushed",
+      "evidence": "'Thursday the 17th at 3:30 with Dr. Mehta at the Andheri clinic' read in about 2 seconds",
+      "description": "Booking details are too fast to note down. The caller asks 'sorry, which clinic?'.",
+      "visible_in_transcript": true
+    }
+  ],
+  "noise_issues": [
+    {
+      "start": "00:52",
+      "end": "01:01",
+      "severity": "low",
+      "noise_type": "traffic and horns on the caller side",
+      "evidence": "Car horn at 00:55 while the agent is mid-sentence",
+      "description": "The horn triggers a false barge-in. The agent stops mid-sentence and restarts.",
+      "visible_in_transcript": false
+    }
+  ],
+  "fixes": [
+    "Raise the end-of-turn silence threshold (about 400 ms to 800 ms) so the agent stops cutting callers off mid-thought.",
+    "Say a short filler ('one sec, checking Thursday') before any tool call that can take more than a second.",
+    "Stop agent speech within 300 ms when the caller talks over it.",
+    "Use a calmer voice style when the caller mentions pain or frustration.",
+    "Slow the booking readback and pause between date, time and clinic."
+  ]
+}
