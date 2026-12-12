@@ -120,12 +120,13 @@ export function voiceStats(report) {
 }
 
 const VERDICT_LABEL = { pass: 'PASS', needs_work: 'NEEDS WORK', fail: 'FAIL' };
+const tidy = (s) => String(s).trim().replace(/[.\s]+$/, '');
 const cell = (s) => String(s).replace(/\|/g, '\\|').replace(/\n/g, ' ');
 
 function whatHappened(key, f) {
   if (key === 'interruptions') return f.interrupter + ' interrupted';
   if (key === 'dead_air') return f.duration_seconds + 's silence, waiting on ' + f.waiting_on;
-  if (key === 'tone_mismatches') return f.speaker + ': expected ' + f.expected_tone + ', heard ' + f.heard_tone;
+  if (key === 'tone_mismatches') return f.speaker + ': expected ' + tidy(f.expected_tone) + ', heard ' + tidy(f.heard_tone);
   return f.noise_type;
 }
 

@@ -67,3 +67,9 @@ test('report shows what a transcript-only eval would miss', () => {
   assert.match(empty, /None found\./);
   assert.doesNotMatch(empty, /invisible/);
 });
+
+test('tone labels with trailing periods do not render doubled punctuation', () => {
+  const tone = { ...demo.tone_mismatches[0], expected_tone: 'Attentive.', heard_tone: 'Eager and bright..' };
+  const md = renderVoiceMarkdown({ ...demo, tone_mismatches: [tone] });
+  assert.match(md, /expected Attentive, heard Eager and bright\./);
+});
