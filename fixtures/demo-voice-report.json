@@ -2,6 +2,48 @@
   "verdict": "needs_work",
   "score": 61,
   "headline": "The agent books the right slot, but it talks over the caller twice and goes silent for 4 seconds while checking availability. The transcript reads like a perfect call.",
+  "dimensions": [
+    {
+      "id": "turn_taking",
+      "label": "Turn-taking",
+      "score": 38,
+      "status": "fail",
+      "transcript_visible": false,
+      "evidence": "00:18 agent cuts the caller off mid-reason; 01:07 keeps talking over 'wait, Thursday?'"
+    },
+    {
+      "id": "latency_and_dead_air",
+      "label": "Latency & dead air",
+      "score": 45,
+      "status": "fail",
+      "transcript_visible": false,
+      "evidence": "00:42 4.2 s of silence during the availability lookup; caller asks 'hello?'"
+    },
+    {
+      "id": "prosody_and_tone",
+      "label": "Prosody & tone",
+      "score": 62,
+      "status": "warn",
+      "transcript_visible": false,
+      "evidence": "00:24 sing-song reply to a caller in pain; 01:40 rushed readback"
+    },
+    {
+      "id": "audio_clarity",
+      "label": "Audio clarity",
+      "score": 78,
+      "status": "warn",
+      "transcript_visible": false,
+      "evidence": "00:55 a car horn triggers a false barge-in"
+    },
+    {
+      "id": "task_resolution",
+      "label": "Task resolution",
+      "score": 86,
+      "status": "pass",
+      "transcript_visible": true,
+      "evidence": "01:40 booked Thursday 3:30 with Dr. Mehta and confirmed it"
+    }
+  ],
   "interruptions": [
     {
       "start": "00:18",

@@ -58,6 +58,10 @@ test('report shows what a transcript-only eval would miss', () => {
   assert.deepEqual(voiceStats(demo), { total: 7, hiddenFromTranscript: 6, high: 2 });
   const md = renderVoiceMarkdown(demo, { source: 'call.wav' });
   assert.match(md, /^# Voice call eval: call.wav/);
+  assert.match(md, /## Dimension scorecard \(62\/100 average\)/);
+  assert.match(md, /\| Turn-taking \| 38 \| 🔴 fail \| \*\*no\*\* \|/);
+  assert.match(md, /\| Task resolution \| 86 \| 🟢 pass \| yes \|/);
+  assert.ok(md.indexOf('Dimension scorecard') < md.indexOf('## Talk-overs'));
   assert.match(md, /\*\*Verdict:\*\* NEEDS WORK \(61\/100\)/);
   assert.match(md, /6 of 7 issues would be invisible to a transcript-only eval/);
   assert.match(md, /## Dead air \(2\)/);
@@ -72,4 +76,15 @@ test('tone labels with trailing periods do not render doubled punctuation', () =
   const tone = { ...demo.tone_mismatches[0], expected_tone: 'Attentive.', heard_tone: 'Eager and bright..' };
   const md = renderVoiceMarkdown({ ...demo, tone_mismatches: [tone] });
   assert.match(md, /expected Attentive, heard Eager and bright\./);
+});
+
+test('live output must contain all 5 voice dimensions', async () => {
+  const p = await tmpFile('call.wav');
+  const partial = { ...demo, dimensions: demo.dimensions.slice(0, 4) };
+  await assert.rejects(evaluateCall(p, { client: fakeClient(partial) }), /Missing dimensions: task_resolution/);
+  const shuffled = { ...demo, dimensions: [...demo.dimensions].reverse() };
+  const report = await evaluateCall(p, { client: fakeClient(shuffled) });
+  assert.equal(report.dimensions[0].id, 'turn_taking');
+  assert.match(client0(), /dimensions: return exactly one entry per id/);
+  function client0() { return buildVoiceRequest({ audio: { fileId: 'f' } }).instructions; }
 });

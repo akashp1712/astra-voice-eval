@@ -48,16 +48,19 @@ This is the real `--demo` output, abridged. The call was a dental booking agent.
 >
 > > The agent books the right slot, but it talks over the caller twice and goes silent for 4 seconds while checking availability. The transcript reads like a perfect call.
 >
+> ## Dimension scorecard (62/100 average)
+>
+> | Dimension | Score | Status | Transcript-visible? | Evidence |
+> |---|--:|---|---|---|
+> | Turn-taking | 38 | 🔴 fail | **no** | 00:18 agent cuts the caller off mid-reason; 01:07 keeps talking over 'wait, Thursday?' |
+> | Latency & dead air | 45 | 🔴 fail | **no** | 00:42 4.2 s of silence during the availability lookup; caller asks 'hello?' |
+> | Prosody & tone | 62 | 🟡 warn | **no** | 00:24 sing-song reply to a caller in pain; 01:40 rushed readback |
+> | Audio clarity | 78 | 🟡 warn | **no** | 00:55 a car horn triggers a false barge-in |
+> | Task resolution | 86 | 🟢 pass | yes | 01:40 booked Thursday 3:30 with Dr. Mehta and confirmed it |
+>
 > **6 of 7 issues would be invisible to a transcript-only eval.**
 >
-> ## Dead air (2)
->
-> | When | Severity | What happened | Evidence | In transcript? |
-> |---|---|---|---|---|
-> | 00:42–00:46 | high | **4.2s silence, waiting on agent.** No filler during the availability lookup, so the caller thinks the line dropped. | Silence after the caller says 'any time after 3 works', then the caller asks 'hello?' | **no** |
-> | 01:35–01:37 | low | **1.8s silence, waiting on agent.** Slightly long pause before confirming the booking. | Pause before the confirmation readback | **no** |
->
-> *…plus tone mismatches, background noise and five concrete fixes.*
+> *…plus timestamped talk-overs, dead air, tone and noise findings, and five concrete fixes.*
 
 <details>
 <summary>Full demo output</summary>
@@ -70,6 +73,16 @@ _Demo output from a bundled sample report. No API call was made._
 **Verdict:** NEEDS WORK (61/100)
 
 > The agent books the right slot, but it talks over the caller twice and goes silent for 4 seconds while checking availability. The transcript reads like a perfect call.
+
+## Dimension scorecard (62/100 average)
+
+| Dimension | Score | Status | Transcript-visible? | Evidence |
+|---|--:|---|---|---|
+| Turn-taking | 38 | 🔴 fail | **no** | 00:18 agent cuts the caller off mid-reason; 01:07 keeps talking over 'wait, Thursday?' |
+| Latency & dead air | 45 | 🔴 fail | **no** | 00:42 4.2 s of silence during the availability lookup; caller asks 'hello?' |
+| Prosody & tone | 62 | 🟡 warn | **no** | 00:24 sing-song reply to a caller in pain; 01:40 rushed readback |
+| Audio clarity | 78 | 🟡 warn | **no** | 00:55 a car horn triggers a false barge-in |
+| Task resolution | 86 | 🟢 pass | yes | 01:40 booked Thursday 3:30 with Dr. Mehta and confirmed it |
 
 **6 of 7 issues would be invisible to a transcript-only eval.**
 
@@ -110,6 +123,22 @@ _Demo output from a bundled sample report. No API call was made._
 ```
 
 </details>
+
+## Eval dimensions
+
+Every voice report scores the same five dimensions. Each is scored 0–100 (pass ≥ 80, warn 50–79, fail < 50) with one line of evidence, so you can compare runs and gate releases on any of them.
+
+| Dimension | What it checks |
+|---|---|
+| `turn_taking` | Talk-overs, barge-in handling, cutting off the caller |
+| `latency_and_dead_air` | Awkward pauses, dead air over 1.5 s, sluggish handoffs |
+| `prosody_and_tone` | Emotional fit, warmth vs robotic cadence, empathy |
+| `audio_clarity` | Background noise, clipping, echo, garbled words |
+| `task_resolution` | Whether the caller's goal was resolved or cleanly advanced |
+
+~~~bash
+astra-voice-eval call.wav --min-dimension turn_taking=70,latency_and_dead_air=70   # exit code 2 if either is lower
+~~~
 
 ## What it catches
 
@@ -166,6 +195,7 @@ astra-voice-eval <call.wav|call.mp3|call.m4a> [options]
 | `-f, --format <md\|json>` | `md` | Output format |
 | `-o, --out <file>` | none | Also write the report to a file |
 | `--fail-on <needs_work\|fail>` | off | Exit code 2 at or below this verdict |
+| `--min-dimension <id=n,...>` | off | Exit code 2 when a dimension scores below n |
 | `--upload <auto\|always\|never>` | `auto` | Files API vs inline base64 (auto uploads above 20 MB) |
 | `--keep-file` | off | Keep the uploaded file |
 | `--model <id>` | `gpt-6.3-astra` | Model to use |

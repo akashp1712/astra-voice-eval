@@ -1,4 +1,5 @@
 export const TIMESTAMP_PATTERN = '^[0-9]{1,2}:[0-9]{2}(:[0-9]{2})?$';
+export const TIMESTAMP_OR_NONE_PATTERN = '^([0-9]{1,2}:[0-9]{2}(:[0-9]{2})?|none)$';
 const RE = new RegExp(TIMESTAMP_PATTERN);
 
 // "01:07" -> 67, "1:02:03" -> 3723

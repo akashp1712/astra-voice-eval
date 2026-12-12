@@ -55,3 +55,12 @@ test('the bin runs --demo with exit code 0', async () => {
   const { stdout } = await promisify(execFile)(process.execPath, [bin, ...["--demo"]], { env: { PATH: process.env.PATH } });
   assert.match(stdout, /Verdict:\*\* NEEDS WORK/);
 });
+
+test('voice --min-dimension exits 2 and names the weak dimension', async () => {
+  const io = captureIo(await tmp());
+  assert.equal(await runVoice(['--demo', '--min-dimension', 'turn_taking=70'], io), 2);
+  assert.match(io.stderr, /turn_taking scored 38 \(min 70\)/);
+  assert.match(io.stdout, /## Dimension scorecard/);
+  assert.equal(await runVoice(['--demo', '--min-dimension', 'task_resolution=80'], captureIo(await tmp())), 0);
+  await assert.rejects(runVoice(['--demo', '--min-dimension', 'vibes=1'], captureIo(await tmp())), /Unknown dimension "vibes"/);
+});

@@ -4,6 +4,7 @@ import { basename, extname } from 'node:path';
 import { DEFAULT_MODEL, jsonSchemaFormat, mimeFor, parseJsonOutput } from './client.js';
 import { TIMESTAMP_PATTERN, formatRange } from './time.js';
 import { assertValid } from './validate.js';
+import { VOICE_DIMENSIONS, dimensionItemSchema, dimensionsInstruction, normalizeDimensions, overallScore, renderScorecard } from './dimensions.js';
 
 export const AUDIO_EXTENSIONS = ['.wav', '.mp3', '.m4a'];
 export const INLINE_LIMIT_BYTES = 20 * 1024 * 1024;
@@ -28,11 +29,17 @@ function finding(extra) {
 export const VOICE_SCHEMA = {
   type: 'object',
   additionalProperties: false,
-  required: ['verdict', 'score', 'headline', 'interruptions', 'dead_air', 'tone_mismatches', 'noise_issues', 'fixes'],
+  required: ['verdict', 'score', 'headline', 'dimensions', 'interruptions', 'dead_air', 'tone_mismatches', 'noise_issues', 'fixes'],
   properties: {
     verdict: { type: 'string', enum: ['pass', 'needs_work', 'fail'] },
     score: { type: 'integer', minimum: 0, maximum: 100 },
     headline: { type: 'string', description: 'One sentence a founder would read' },
+    dimensions: {
+      type: 'array',
+      items: dimensionItemSchema(VOICE_DIMENSIONS, {
+        transcript_visible: { type: 'boolean', description: 'Could a text transcript alone reveal the problems behind this score?' },
+      }),
+    },
     interruptions: { type: 'array', items: finding({ interrupter: speaker }) },
     dead_air: { type: 'array', items: finding({ waiting_on: speaker, duration_seconds: { type: 'number' } }) },
     tone_mismatches: {
@@ -62,6 +69,7 @@ export const VOICE_INSTRUCTIONS = [
   'Set visible_in_transcript to true only when a plain text transcript would clearly reveal the issue.',
   'Do not invent issues. Return empty arrays when there are none.',
   'score: 0-100, where 100 is a natural, human-quality call. verdict: pass >= 80, needs_work 50-79, fail < 50.',
+  dimensionsInstruction(VOICE_DIMENSIONS),
   'fixes: up to 5 concrete changes to the agent (turn detection / endpointing, prompt, tool-call filler, TTS settings).',
 ].join('\n');
 
@@ -104,7 +112,9 @@ export async function evaluateCall(filePath, { client, transcriptPath, context, 
       audio = { dataUrl: 'data:' + mimeFor(filePath) + ';base64,' + b64 };
     }
     const response = await client.createResponse(buildVoiceRequest({ audio, transcript, context, model }));
-    return assertValid(VOICE_SCHEMA, parseJsonOutput(response), 'Voice eval');
+    const report = assertValid(VOICE_SCHEMA, parseJsonOutput(response), 'Voice eval');
+    report.dimensions = normalizeDimensions(report.dimensions, VOICE_DIMENSIONS);
+    return report;
   } finally {
     if (fileId && !keepFile) await client.deleteFile(fileId).catch(() => {});
   }
@@ -136,6 +146,8 @@ export function renderVoiceMarkdown(report, { source = 'recording', demo = false
   if (demo) lines.push('_Demo output from a bundled sample report. No API call was made._', '');
   lines.push('**Verdict:** ' + VERDICT_LABEL[report.verdict] + ' (' + report.score + '/100)', '');
   lines.push('> ' + report.headline, '');
+  lines.push('## Dimension scorecard (' + overallScore(report.dimensions) + '/100 average)', '');
+  lines.push(renderScorecard(report.dimensions, [['Transcript-visible?', (d) => (d.transcript_visible ? 'yes' : '**no**')]]), '');
   if (stats.total) {
     lines.push('**' + stats.hiddenFromTranscript + ' of ' + stats.total + ' issues would be invisible to a transcript-only eval.**', '');
   }

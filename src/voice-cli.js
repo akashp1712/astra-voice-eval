@@ -4,6 +4,7 @@ import { parseArgs } from './args.js';
 import { DEFAULT_MODEL } from './client.js';
 import { getClient } from './io.js';
 import { assertValid } from './validate.js';
+import { VOICE_DIMENSIONS, dimensionFailures, normalizeDimensions, parseMinDimensions } from './dimensions.js';
 import { VOICE_SCHEMA, evaluateCall, renderVoiceMarkdown } from './voice.js';
 
 const FIXTURE = new URL('../fixtures/demo-voice-report.json', import.meta.url);
@@ -22,6 +23,7 @@ export function voiceHelp(cmd) {
     '  -f, --format <md|json>    Output format (default: md)',
     '  -o, --out <file>          Also write the report to a file',
     '      --fail-on <level>     Exit 2 when verdict is needs_work or fail (for CI)',
+    '      --min-dimension <id=n> Exit 2 when a dimension scores below n, e.g. turn_taking=70,latency_and_dead_air=60',
     '      --upload <mode>       auto | always | never: Files API upload vs inline base64 (default: auto)',
     '      --keep-file           Keep the uploaded file instead of deleting it',
     '      --model <id>          Model (default: ' + DEFAULT_MODEL + ')',
@@ -41,12 +43,14 @@ export async function runVoice(argv, io) {
   const format = args.format || 'md';
   if (!['md', 'json'].includes(format)) throw new Error('--format must be md or json');
   if (args['fail-on'] && !['needs_work', 'fail'].includes(args['fail-on'])) throw new Error('--fail-on must be needs_work or fail');
+  const mins = parseMinDimensions(args['min-dimension'], VOICE_DIMENSIONS);
 
   const demo = args.demo || args['dry-run'];
   let report;
   let source;
   if (demo) {
     report = assertValid(VOICE_SCHEMA, JSON.parse(await readFile(FIXTURE, 'utf8')), 'Demo fixture');
+    report.dimensions = normalizeDimensions(report.dimensions, VOICE_DIMENSIONS);
     source = 'demo/dental-booking-call.wav';
   } else {
     const file = args._[0];
@@ -69,6 +73,11 @@ export async function runVoice(argv, io) {
     io.err('Wrote ' + args.out + '\n');
   }
   io.out(rendered + '\n');
-  if (args['fail-on'] && FAIL_ORDER[report.verdict] >= FAIL_ORDER[args['fail-on']]) return 2;
-  return 0;
+  let code = 0;
+  if (args['fail-on'] && FAIL_ORDER[report.verdict] >= FAIL_ORDER[args['fail-on']]) code = 2;
+  for (const f of dimensionFailures(report.dimensions, mins)) {
+    io.err('Below minimum: ' + f.id + ' scored ' + f.score + ' (min ' + f.min + ')\n');
+    code = 2;
+  }
+  return code;
 }
