@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#8b949e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<linearGradient id="modelfill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2148"/><stop offset="1" stop-color="#171b2e"/></linearGradient>
+<pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#21262d"/></pattern></defs>
+<rect width="1600" height="900" fill="#0d1117"/><rect width="1600" height="900" fill="url(#dots)"/>
+<text x="60" y="92" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="40" font-weight="800" fill="#f0f6fc">How it works</text>
+<text x="60" y="130" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#9aa4b2">A call recording goes in. A timestamped report of what the call actually sounded like comes out.</text>
+<rect x="60" y="838" width="14" height="14" rx="4" fill="#8b949e"/>
+<text x="84" y="850" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="16" fill="#9aa4b2">Input</text>
+<rect x="165.5" y="838" width="14" height="14" rx="4" fill="#a78bfa"/>
+<text x="189.5" y="850" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="16" fill="#9aa4b2">OpenAI API</text>
+<rect x="318.5" y="838" width="14" height="14" rx="4" fill="#2dd4bf"/>
+<text x="342.5" y="850" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="16" fill="#9aa4b2">Local check</text>
+<rect x="481" y="838" width="14" height="14" rx="4" fill="#fbbf24"/>
+<text x="505" y="850" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="16" fill="#9aa4b2">Output</text>
+<text x="1540" y="850" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="15" fill="#6e7681">github.com/akashp1712/astra-voice-eval</text>
+<rect x="60" y="215" width="248" height="165" rx="16" fill="#161b22" stroke="#8b949e" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="60" y="233" width="4" height="22" rx="2" fill="#8b949e"/>
+<text x="82" y="245" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" letter-spacing="1.6" fill="#8b949e">INPUT</text>
+<text x="82" y="277" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="700" fill="#f0f6fc">Call recording</text>
+<text x="82" y="307" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="15" fill="#c9d1d9">.wav  .mp3  .m4a</text>
+<text x="82" y="332" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="16.5" fill="#9aa4b2">LiveKit, Pipecat, Vapi,</text>
+<text x="82" y="357" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="16.5" fill="#9aa4b2">Twilio, anything.</text>
+<rect x="60" y="520" width="248" height="150" rx="16" fill="#161b22" stroke="#8b949e" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="60" y="538" width="4" height="22" rx="2" fill="#8b949e"/>
+<text x="82" y="550" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" letter-spacing="1.6" fill="#8b949e">OPTIONAL</text>
+<text x="82" y="582" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="700" fill="#f0f6fc">Transcript</text>
+<text x="82" y="612" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="15" fill="#c9d1d9">--transcript call.txt</text>
+<text x="82" y="637" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="16.5" fill="#9aa4b2">What a text-only eval sees.</text>
+<rect x="368" y="160" width="248" height="135" rx="16" fill="#161b22" stroke="#60a5fa" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="368" y="178" width="4" height="22" rx="2" fill="#60a5fa"/>
+<text x="390" y="190" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" letter-spacing="1.6" fill="#60a5fa">20 MB OR LESS</text>
+<text x="390" y="222" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="700" fill="#f0f6fc">Inline audio</text>
+<text x="390" y="252" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="15" fill="#c9d1d9">input_audio</text>
+<text x="390" y="277" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="16.5" fill="#9aa4b2">Base64 data URL, one call.</text>
+<rect x="368" y="320" width="248" height="135" rx="16" fill="#161b22" stroke="#60a5fa" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="368" y="338" width="4" height="22" rx="2" fill="#60a5fa"/>
+<text x="390" y="350" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" letter-spacing="1.6" fill="#60a5fa">OVER 20 MB</text>
+<text x="390" y="382" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="700" fill="#f0f6fc">Files API upload</text>
+<text x="390" y="412" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="15" fill="#c9d1d9">input_audio + file_id</text>
+<text x="390" y="437" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="16.5" fill="#9aa4b2">Deleted after the run.</text>
+<rect x="368" y="520" width="248" height="160" rx="16" fill="#161b22" stroke="#60a5fa" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="368" y="538" width="4" height="22" rx="2" fill="#60a5fa"/>
+<text x="390" y="550" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" letter-spacing="1.6" fill="#60a5fa">PROMPT TEXT</text>
+<text x="390" y="582" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="700" fill="#f0f6fc">Transcript text</text>
+<text x="390" y="612" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="15" fill="#c9d1d9">input_text</text>
+<text x="390" y="637" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="16.5" fill="#9aa4b2">Lets the report mark what</text>
+<text x="390" y="662" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="16.5" fill="#9aa4b2">text alone would show.</text>
+<rect x="676" y="285" width="248" height="330" rx="16" fill="url(#modelfill)" stroke="#a78bfa" stroke-opacity="0.9" stroke-width="2.5"/>
+<rect x="676" y="303" width="4" height="22" rx="2" fill="#a78bfa"/>
+<text x="698" y="315" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" letter-spacing="1.6" fill="#a78bfa">RESPONSES API</text>
+<text x="698" y="347" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="25" font-weight="700" fill="#f0f6fc">gpt-6.3-astra</text>
+<text x="698" y="377" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="16.5" fill="#9aa4b2">It listens to the audio</text>
+<text x="698" y="402" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="16.5" fill="#9aa4b2">itself, not just the words.</text>
+<text x="698" y="427" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="15" fill="#c9d1d9">json_schema</text>
+<text x="698" y="452" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="15" fill="#c9d1d9">strict: true</text>
+<text x="698" y="477" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="16.5" fill="#9aa4b2">Finds talk-overs, dead air,</text>
+<text x="698" y="502" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="16.5" fill="#9aa4b2">tone and noise issues.</text>
+<rect x="984" y="330" width="248" height="240" rx="16" fill="#161b22" stroke="#2dd4bf" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="984" y="348" width="4" height="22" rx="2" fill="#2dd4bf"/>
+<text x="1006" y="360" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" letter-spacing="1.6" fill="#2dd4bf">LOCAL</text>
+<text x="1006" y="392" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="700" fill="#f0f6fc">Schema + counts</text>
+<text x="1006" y="422" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="16.5" fill="#9aa4b2">Schema checked again on</text>
+<text x="1006" y="447" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="16.5" fill="#9aa4b2">your machine. Counts the</text>
+<text x="1006" y="472" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="16.5" fill="#9aa4b2">issues a transcript</text>
+<text x="1006" y="497" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="16.5" fill="#9aa4b2">would hide.</text>
+<rect x="1292" y="205" width="248" height="135" rx="16" fill="#161b22" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="1292" y="223" width="4" height="22" rx="2" fill="#fbbf24"/>
+<text x="1314" y="235" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" letter-spacing="1.6" fill="#fbbf24">DEFAULT</text>
+<text x="1314" y="267" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="700" fill="#f0f6fc">Markdown report</text>
+<text x="1314" y="297" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="16.5" fill="#9aa4b2">Verdict, score, timeline,</text>
+<text x="1314" y="322" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="16.5" fill="#9aa4b2">and fixes.</text>
+<rect x="1292" y="365" width="248" height="110" rx="16" fill="#161b22" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="1292" y="383" width="4" height="22" rx="2" fill="#fbbf24"/>
+<text x="1314" y="395" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" letter-spacing="1.6" fill="#fbbf24">--FORMAT JSON</text>
+<text x="1314" y="427" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="700" fill="#f0f6fc">JSON</text>
+<text x="1314" y="457" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="15" fill="#c9d1d9">--out eval.json</text>
+<rect x="1292" y="500" width="248" height="135" rx="16" fill="#161b22" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="1292" y="518" width="4" height="22" rx="2" fill="#fbbf24"/>
+<text x="1314" y="530" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" letter-spacing="1.6" fill="#fbbf24">CI GATE</text>
+<text x="1314" y="562" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="700" fill="#f0f6fc">Exit code 2</text>
+<text x="1314" y="592" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="15" fill="#c9d1d9">--fail-on needs_work</text>
+<text x="1314" y="617" font-family="Inter, 'Helvetica Neue', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="16.5" fill="#9aa4b2">Fail the build on bad calls.</text>
+<path d="M308 297 L338 297 L338 227 L368 227" fill="none" stroke="#6e7681" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M338 297 L338 387 L368 387" fill="none" stroke="#6e7681" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M308 595 L368 595" fill="none" stroke="#6e7681" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M616 227 L650 227 L650 450 L676 450" fill="none" stroke="#6e7681" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M616 387 L650 387" fill="none" stroke="#6e7681" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M616 600 L650 600 L650 450" fill="none" stroke="#6e7681" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M924 450 L984 450" fill="none" stroke="#6e7681" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M1232 450 L1262 450 L1262 272 L1292 272" fill="none" stroke="#6e7681" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M1262 450 L1262 420 L1292 420" fill="none" stroke="#6e7681" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M1262 450 L1262 567 L1292 567" fill="none" stroke="#6e7681" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+</svg>

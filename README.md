@@ -1,36 +1,71 @@
-# astra-voice-eval
+<div align="center">
 
-**Your voice agent's transcript looks perfect. The call wasn't.**
+<h1>astra-voice-eval</h1>
 
-Transcript evals can't hear the agent cut a caller off, sit in 4 seconds of dead air while a tool runs, or sound cheerful to someone in pain. `astra-voice-eval` hands the actual recording to `gpt-6.3-astra`, which listens to the audio natively, and gives you a timestamped report of everything that made the call feel wrong.
+<p><b>Your voice agent's transcript looks perfect. The call wasn't.</b></p>
+
+<p>
+  <img alt="Node 20+" src="https://img.shields.io/badge/node-%E2%89%A520-3c873a?style=flat-square">
+  <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-0-2dd4bf?style=flat-square">
+  <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square">
+  <img alt="Powered by GPT-6.3 Astra" src="https://img.shields.io/badge/powered%20by-GPT--6.3%20Astra-a78bfa?style=flat-square">
+</p>
+
+<p><a href="#try-it-in-10-seconds">Try it</a> · <a href="#how-it-works">How it works</a> · <a href="#sample-output">Sample output</a> · <a href="#use-it-with-your-coding-agent">Agent skill</a> · <a href="#cli-reference">CLI reference</a></p>
+
+</div>
+
+A transcript can't show the agent cutting a caller off, 4 seconds of dead air while a tool runs, or a cheerful voice answering someone in pain. `astra-voice-eval` gives the actual recording to `gpt-6.3-astra`, which listens to the audio natively, and hands back a timestamped report of everything that made the call feel wrong. Add your transcript and every finding is marked with whether a text-only eval would have caught it.
+
+## Try it in 10 seconds
+
+No API key, no credits. This prints a bundled sample report:
 
 ~~~bash
 npx github:akashp1712/astra-voice-eval --demo
 ~~~
 
-The demo prints a sample report, with no API key and no credits spent.
-
-## Quickstart
+Then run it on a real call:
 
 ~~~bash
 export OPENAI_API_KEY=sk-...
-
-npx github:akashp1712/astra-voice-eval call.wav
-npx github:akashp1712/astra-voice-eval call.mp3 --transcript call.txt --context "Dental clinic booking agent"
-npx github:akashp1712/astra-voice-eval call.wav --format json --out eval.json
+npx github:akashp1712/astra-voice-eval call.wav --transcript call.txt
 ~~~
 
-Pass `--transcript` and every finding is marked with whether a text-only eval would have caught it.
+## How it works
 
-## What it catches
+![Architecture: call recording to inline input_audio or Files API, to gpt-6.3-astra, to a strict schema check, to a Markdown report, JSON, or a CI exit code](assets/architecture.png)
 
-- **Talk-overs and interruptions:** the agent barging in early, or talking through the caller
-- **Dead air:** silences where the caller is left waiting, for example during tool calls
-- **Tone mismatches:** cheerful when the caller is upset, robotic, or rushing important details
-- **Noise and audio quality:** background noise, false barge-ins, echo, dropouts
-- **Fixes:** concrete changes to turn detection, fillers, prompts and TTS settings
+1. Recordings up to 20 MB go inline as an `input_audio` base64 data URL. Bigger ones are uploaded with the Files API and deleted after the run.
+2. `gpt-6.3-astra` listens to the audio and answers in a strict JSON schema.
+3. The answer is validated again locally, then rendered as Markdown or JSON. Long calls (15 minutes or more) work best split into clips, as [OpenAI's audio guide](https://developers.openai.com/api/docs/guides/audio-understanding) recommends.
 
-## Example output
+## Sample output
+
+This is the real `--demo` output, abridged. The call was a dental booking agent.
+
+> **Verdict:** NEEDS WORK (61/100)
+>
+> > The agent books the right slot, but it talks over the caller twice and goes silent for 4 seconds while checking availability. The transcript reads like a perfect call.
+>
+> **6 of 7 issues would be invisible to a transcript-only eval.**
+>
+> ## Dead air (2)
+>
+> | When | Severity | What happened | Evidence | In transcript? |
+> |---|---|---|---|---|
+> | 00:42–00:46 | high | **4.2s silence, waiting on agent.** No filler during the availability lookup, so the caller thinks the line dropped. | Silence after the caller says 'any time after 3 works', then the caller asks 'hello?' | **no** |
+> | 01:35–01:37 | low | **1.8s silence, waiting on agent.** Slightly long pause before confirming the booking. | Pause before the confirmation readback | **no** |
+>
+> *…plus tone mismatches, background noise and five concrete fixes.*
+
+<details>
+<summary>Full demo output</summary>
+
+```markdown
+# Voice call eval: demo/dental-booking-call.wav
+
+_Demo output from a bundled sample report. No API call was made._
 
 **Verdict:** NEEDS WORK (61/100)
 
@@ -38,72 +73,122 @@ Pass `--transcript` and every finding is marked with whether a text-only eval wo
 
 **6 of 7 issues would be invisible to a transcript-only eval.**
 
+## Talk-overs & interruptions (2)
+
+| When | Severity | What happened | Evidence | In transcript? |
+|---|---|---|---|---|
+| 00:18–00:21 | high | **agent interrupted.** Agent barged in during a short caller pause and cut off the reason for the call. The caller had to repeat it. | Caller: 'I need to move my cleaning because my—' / Agent: 'Sure! I can help you book a new appointment.' | **no** |
+| 01:07–01:10 | medium | **caller interrupted.** Agent kept talking when the caller interrupted. Both voices overlap for about 2.5 seconds. | Caller says 'wait, Thursday?' while the agent keeps reading out three time slots | **no** |
+
 ## Dead air (2)
 
 | When | Severity | What happened | Evidence | In transcript? |
 |---|---|---|---|---|
 | 00:42–00:46 | high | **4.2s silence, waiting on agent.** No filler during the availability lookup, so the caller thinks the line dropped. | Silence after the caller says 'any time after 3 works', then the caller asks 'hello?' | **no** |
+| 01:35–01:37 | low | **1.8s silence, waiting on agent.** Slightly long pause before confirming the booking. | Pause before the confirmation readback | **no** |
 
 ## Tone mismatches (2)
 
 | When | Severity | What happened | Evidence | In transcript? |
 |---|---|---|---|---|
 | 00:24–00:29 | medium | **agent: expected calm, apologetic, heard upbeat, sing-song.** Bright delivery right after the caller describes pain sounds dismissive. | Caller: 'my tooth has been killing me all week' / Agent (cheerfully): 'Oh no! Let's get you sorted!' | **no** |
+| 01:40–01:47 | medium | **agent: expected slow, clear readback, heard rushed.** Booking details are too fast to note down. The caller asks 'sorry, which clinic?'. | 'Thursday the 17th at 3:30 with Dr. Mehta at the Andheri clinic' read in about 2 seconds | yes |
+
+## Background noise & audio quality (1)
+
+| When | Severity | What happened | Evidence | In transcript? |
+|---|---|---|---|---|
+| 00:52–01:01 | low | **traffic and horns on the caller side.** The horn triggers a false barge-in. The agent stops mid-sentence and restarts. | Car horn at 00:55 while the agent is mid-sentence | **no** |
 
 ## Fixes
 
 1. Raise the end-of-turn silence threshold (about 400 ms to 800 ms) so the agent stops cutting callers off mid-thought.
 2. Say a short filler ('one sec, checking Thursday') before any tool call that can take more than a second.
-...
+3. Stop agent speech within 300 ms when the caller talks over it.
+4. Use a calmer voice style when the caller mentions pain or frustration.
+5. Slow the booking readback and pause between date, time and clinic.
+```
 
-## Options
+</details>
 
-| Flag | What it does |
+## What it catches
+
+| | |
 |---|---|
-| `-t, --transcript <file>` | Compare against a transcript and mark what text alone would miss |
-| `--context <text>` | What the agent is supposed to do |
-| `-f, --format md\|json` | Markdown (default) or JSON |
-| `-o, --out <file>` | Also write the report to a file |
-| `--fail-on needs_work\|fail` | Exit code 2 when the verdict is at or below this level (for CI) |
-| `--upload auto\|always\|never` | Files API upload vs inline base64 (default: auto, uploads above 20 MB) |
-| `--keep-file` | Don't delete the uploaded file |
-| `--model <id>` | Defaults to `gpt-6.3-astra` |
-| `--demo`, `--dry-run` | Sample output, no key needed |
+| **Talk-overs** | The agent barging in early, or talking through the caller |
+| **Dead air** | Silences where the caller is left waiting, like during tool calls |
+| **Tone mismatches** | Cheerful to someone upset, robotic, rushing the details that matter |
+| **Noise** | Background noise, false barge-ins from horns or echo, dropouts |
+| **Fixes** | Concrete changes to turn detection, fillers, prompts and TTS settings |
 
-Supported formats: `.wav`, `.mp3`, `.m4a`.
+Works with any recording: LiveKit, Pipecat, Vapi, Twilio, or a file from your phone.
 
 ## Run it in CI
 
 ~~~bash
-npx github:akashp1712/astra-voice-eval regression-call.wav --fail-on needs_work --out eval.md
+npx github:akashp1712/astra-voice-eval golden-call.wav --fail-on needs_work --out eval.md
 ~~~
 
-Record one golden call per release (LiveKit, Pipecat, Vapi, Twilio, anything that gives you a recording), and the build fails when the agent starts talking over people again.
+Keep one golden call per release. The build fails (exit code 2) when the agent starts talking over people again.
 
-## How it works
+## Use it with your coding agent
 
-1. Your recording goes to the [Responses API](https://developers.openai.com/api/docs/guides/audio-understanding) as an `input_audio` item: inline as a base64 data URL for files up to 20 MB, or through the Files API (`purpose: user_data`) for bigger ones. Uploaded files are deleted afterwards unless you pass `--keep-file`.
-2. `gpt-6.3-astra` listens to the audio itself and answers in a strict JSON schema (`text.format.type: json_schema`).
-3. The output is validated again locally and rendered as Markdown or JSON.
+The repo ships a [`SKILL.md`](SKILL.md), so your agent knows when to run this and what to do with the result. Two steps.
 
-For calls longer than about 15 minutes, split the recording into clips first, as the OpenAI audio guide recommends.
+**1. Install the skill** (pick your agent)
 
-## Also see
+| Agent | Run in your project root |
+|---|---|
+| Claude Code | `mkdir -p .claude/skills/astra-voice-eval && curl -fsSL https://raw.githubusercontent.com/akashp1712/astra-voice-eval/main/SKILL.md -o .claude/skills/astra-voice-eval/SKILL.md` |
+| Codex and other `.agents` readers | `mkdir -p .agents/skills/astra-voice-eval && curl -fsSL https://raw.githubusercontent.com/akashp1712/astra-voice-eval/main/SKILL.md -o .agents/skills/astra-voice-eval/SKILL.md` |
+| Cursor or anything else | Paste the contents of [`SKILL.md`](SKILL.md) into a project rule or your custom instructions |
 
-- [screenrec-bug-repro](https://github.com/akashp1712/screenrec-bug-repro): screen recording of a UI bug → `BUG_REPRO.md` for your coding agent
-- [astra-av](https://github.com/akashp1712/astra-av): both tools in one CLI and agent skill
+**2. Set your key and ask**
+
+~~~bash
+export OPENAI_API_KEY=sk-...
+~~~
+
+> *"Here's call.wav from the staging agent. How did it go?"*
+
+Your agent runs the eval, summarises the verdict and the high-severity findings, then maps each fix onto your turn-detection and prompt settings.
+
+## CLI reference
+
+~~~text
+astra-voice-eval <call.wav|call.mp3|call.m4a> [options]
+~~~
+
+| Flag | Default | What it does |
+|---|---|---|
+| `-t, --transcript <file>` | none | Compare against a transcript and mark what text alone would miss |
+| `--context <text>` | none | What the agent is supposed to do |
+| `-f, --format <md\|json>` | `md` | Output format |
+| `-o, --out <file>` | none | Also write the report to a file |
+| `--fail-on <needs_work\|fail>` | off | Exit code 2 at or below this verdict |
+| `--upload <auto\|always\|never>` | `auto` | Files API vs inline base64 (auto uploads above 20 MB) |
+| `--keep-file` | off | Keep the uploaded file |
+| `--model <id>` | `gpt-6.3-astra` | Model to use |
+| `--demo`, `--dry-run` | off | Sample report, no key needed |
+
+Formats: `.wav`, `.mp3`, `.m4a`. Reads `OPENAI_API_KEY` (and optionally `OPENAI_BASE_URL`) from the environment.
+
+## More from this set
+
+- [**screenrec-bug-repro**](https://github.com/akashp1712/screenrec-bug-repro): Bug video in, `BUG_REPRO.md` out
+- [**astra-av**](https://github.com/akashp1712/astra-av): Both tools in one CLI and skill
 
 ## Development
 
 ~~~bash
 git clone https://github.com/akashp1712/astra-voice-eval
 cd astra-voice-eval
-npm test        # node --test, zero dependencies
+npm test         # node --test, zero dependencies
 npm run demo
 ~~~
 
-Requires Node.js 20 or newer. No runtime dependencies: built-in `fetch`, `FormData` and `node:test`.
+Node.js 20 or newer. No runtime dependencies: built-in `fetch`, `FormData` and `node:test`.
 
 ## License
 
-MIT © Akash Panchal
+MIT © [Akash Panchal](https://akashpanchal.com)

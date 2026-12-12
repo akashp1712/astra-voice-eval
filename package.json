@@ -10,6 +10,7 @@
     "bin",
     "src",
     "fixtures",
+    "SKILL.md",
     "README.md",
     "LICENSE"
   ],
